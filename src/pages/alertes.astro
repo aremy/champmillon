@@ -29,7 +29,8 @@ const BORDURE = { urgent: "border-l-alerte", vigilance: "border-l-cognac", info:
             <p class="text-sm font-semibold">
               <span class={active ? "text-alerte" : "text-gris"}>{active ? "En cours" : "Terminée"}</span>
               <span class="text-gris">
-                {" "}· {NIVEAU[a.data.niveau]} · du {formatDate(a.data.debut)} au {formatDate(a.data.fin)}
+                {" "}
+                · {NIVEAU[a.data.niveau]} · du {formatDate(a.data.debut)} au {formatDate(a.data.fin)}
               </span>
             </p>
             <h2 class="mt-1 text-2xl font-semibold">{a.data.titre}</h2>

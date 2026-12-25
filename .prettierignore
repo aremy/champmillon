@@ -1,0 +1,11 @@
+dist/
+.astro/
+package-lock.json
+
+# Written by contributors through Pages CMS: never reformat.
+src/content/
+.pages.yml
+*.md
+
+# prettier-plugin-astro cannot parse a <script> nested in an expression.
+src/pages/\[slug\].astro

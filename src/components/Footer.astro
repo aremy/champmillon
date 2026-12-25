@@ -26,7 +26,9 @@ const tel = mairie.telephone.replace(/\s/g, "");
         {
           site.liens_utiles.map(l => (
             <li>
-              <a class="underline underline-offset-4" href={l.lien}>{l.titre}</a>
+              <a class="underline underline-offset-4" href={l.lien}>
+                {l.titre}
+              </a>
             </li>
           ))
         }

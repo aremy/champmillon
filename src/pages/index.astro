@@ -106,7 +106,9 @@ const tel = site.mairie.telephone.replace(/\s/g, "");
               </a>
             )}
           </div>
-          <a class="lien mt-4 self-start" href="/journal/">Toutes les éditions</a>
+          <a class="lien mt-4 self-start" href="/journal/">
+            Toutes les éditions
+          </a>
         </div>
       )
     }
@@ -122,13 +124,21 @@ const tel = site.mairie.telephone.replace(/\s/g, "");
           {accueil.decouvrir.photos.map(p => (
             <li>
               <figure>
-                <Image src={p.photo} alt="" widths={[500, 800]} sizes="(min-width: 640px) 33vw, 100vw" class="aspect-[4/3] w-full rounded-2xl object-cover" />
+                <Image
+                  src={p.photo}
+                  alt=""
+                  widths={[500, 800]}
+                  sizes="(min-width: 640px) 33vw, 100vw"
+                  class="aspect-[4/3] w-full rounded-2xl object-cover"
+                />
                 <figcaption class="mt-2 font-semibold">{p.legende}</figcaption>
               </figure>
             </li>
           ))}
         </ul>
-        <a href="/village/" class="lien mt-6 inline-block">Découvrir le village</a>
+        <a href="/village/" class="lien mt-6 inline-block">
+          Découvrir le village
+        </a>
       </section>
     )
   }

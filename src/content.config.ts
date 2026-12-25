@@ -8,8 +8,7 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 /** Form editors may save empty fields as "" or null: treat them as "not filled in". */
-const facultatif = <T extends z.ZodType>(schema: T) =>
-  z.preprocess(v => (v === "" || v === null ? undefined : v), schema.optional());
+const facultatif = <T extends z.ZodType>(schema: T) => z.preprocess(v => (v === "" || v === null ? undefined : v), schema.optional());
 
 const lien = z.object({ titre: z.string(), lien: z.string() });
 
@@ -69,14 +68,7 @@ const pages = defineCollection({
     }),
 });
 
-export const CATEGORIES = [
-  "Mairie",
-  "Vie du village",
-  "Travaux",
-  "Associations",
-  "École",
-  "Environnement",
-] as const;
+export const CATEGORIES = ["Mairie", "Vie du village", "Travaux", "Associations", "École", "Environnement"] as const;
 
 const actualites = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/actualites" }),
@@ -99,7 +91,10 @@ const actualites = defineCollection({
           })
           .optional(),
       ),
-      brouillon: z.boolean().nullish().transform(v => v ?? false),
+      brouillon: z
+        .boolean()
+        .nullish()
+        .transform(v => v ?? false),
     }),
 });
 

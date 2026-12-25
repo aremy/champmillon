@@ -8,15 +8,15 @@
  * Change a colour here and the whole site follows.
  */
 @theme {
-  --color-pierre: #f7f2e8;       /* page background: limestone */
-  --color-calcaire: #ece3d0;     /* soft bands, card borders */
+  --color-pierre: #f7f2e8; /* page background: limestone */
+  --color-calcaire: #ece3d0; /* soft bands, card borders */
   --color-sable: #dccfb4;
-  --color-encre: #24302b;        /* main text */
-  --color-gris: #5c665f;         /* secondary text */
-  --color-riviere: #1f4a3d;      /* deep green: header, footer, buttons */
+  --color-encre: #24302b; /* main text */
+  --color-gris: #5c665f; /* secondary text */
+  --color-riviere: #1f4a3d; /* deep green: header, footer, buttons */
   --color-riviere-fonce: #143229;
   --color-vigne: #6f8f4e;
-  --color-cognac: #b5702a;       /* accent */
+  --color-cognac: #b5702a; /* accent */
   --color-cognac-clair: #e2b277;
   --color-cognac-fonce: #8a5216; /* accent on light background (readable) */
   --color-alerte: #a3261c;
@@ -33,7 +33,9 @@
   body {
     @apply bg-pierre font-texte text-encre text-[1.0625rem] leading-relaxed antialiased;
   }
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     @apply font-titre text-riviere-fonce tracking-tight;
   }
   :focus-visible {
@@ -102,5 +104,9 @@
 }
 
 @media print {
-  header, footer, .no-print { display: none !important; }
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
 }

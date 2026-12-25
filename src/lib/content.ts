@@ -2,8 +2,7 @@ import { getCollection, getEntry, type CollectionEntry } from "astro:content";
 
 const DAY = 24 * 60 * 60 * 1000;
 
-const fmt = (options: Intl.DateTimeFormatOptions) =>
-  new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", ...options });
+const fmt = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", ...options });
 
 export const formatDate = (d: Date) => fmt({ day: "numeric", month: "long", year: "numeric" }).format(d);
 export const formatDay = (d: Date) => fmt({ day: "numeric" }).format(d);
