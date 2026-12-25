@@ -50,23 +50,33 @@ const tel = site.mairie.telephone.replace(/\s/g, "");
     </ul>
   </section>
 
-  <!-- News + agenda -->
-  <section class="conteneur mt-16 grid gap-10 lg:grid-cols-[2fr_1fr]">
-    <div>
-      <h2 class="text-3xl font-semibold">Actualités</h2>
-      <div class="mt-6 grid gap-5 sm:grid-cols-3 lg:grid-cols-3">
-        {actualites.map(item => <NewsCard item={item} />)}
-      </div>
-      <a href="/actualites/" class="lien mt-6 inline-block">Toutes les actualités</a>
-    </div>
-    <div>
-      <h2 class="text-3xl font-semibold">Agenda</h2>
-      <div class="mt-6"><Agenda items={agenda} /></div>
-    </div>
-  </section>
+  <!-- News + agenda: left out when there is no news -->
+  {
+    actualites.length > 0 && (
+      <section class="conteneur mt-16 grid gap-10 lg:grid-cols-[2fr_1fr]">
+        <div>
+          <h2 class="text-3xl font-semibold">Actualités</h2>
+          <div class="mt-6 grid gap-5 sm:grid-cols-3 lg:grid-cols-3">
+            {actualites.map(item => (
+              <NewsCard item={item} />
+            ))}
+          </div>
+          <a href="/actualites/" class="lien mt-6 inline-block">
+            Toutes les actualités
+          </a>
+        </div>
+        <div>
+          <h2 class="text-3xl font-semibold">Agenda</h2>
+          <div class="mt-6">
+            <Agenda items={agenda} />
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <!-- Mairie + journal -->
-  <section class="conteneur mt-16 grid gap-6 md:grid-cols-2">
+  <section class:list={["conteneur mt-16 grid gap-6", journal && "md:grid-cols-2"]}>
     <div class="bg-riviere rounded-2xl p-8 text-white">
       <h2 class="text-3xl font-semibold text-white">La mairie</h2>
       <p class="mt-2">{site.mairie.adresse}</p>
@@ -106,7 +116,9 @@ const tel = site.mairie.telephone.replace(/\s/g, "");
               </a>
             )}
           </div>
-          <a class="lien mt-4 self-start" href="/journal/">Toutes les éditions</a>
+          <a class="lien mt-4 self-start" href="/journal/">
+            Toutes les éditions
+          </a>
         </div>
       )
     }
@@ -122,13 +134,21 @@ const tel = site.mairie.telephone.replace(/\s/g, "");
           {accueil.decouvrir.photos.map(p => (
             <li>
               <figure>
-                <Image src={p.photo} alt="" widths={[500, 800]} sizes="(min-width: 640px) 33vw, 100vw" class="aspect-[4/3] w-full rounded-2xl object-cover" />
+                <Image
+                  src={p.photo}
+                  alt=""
+                  widths={[500, 800]}
+                  sizes="(min-width: 640px) 33vw, 100vw"
+                  class="aspect-[4/3] w-full rounded-2xl object-cover"
+                />
                 <figcaption class="mt-2 font-semibold">{p.legende}</figcaption>
               </figure>
             </li>
           ))}
         </ul>
-        <a href="/village/" class="lien mt-6 inline-block">Découvrir le village</a>
+        <a href="/village/" class="lien mt-6 inline-block">
+          Découvrir le village
+        </a>
       </section>
     )
   }

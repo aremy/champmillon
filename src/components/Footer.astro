@@ -1,8 +1,9 @@
 ---
-import { getSite } from "@/lib/content";
+import { getActualites, getSite } from "@/lib/content";
 
 const site = await getSite();
 const { mairie } = site;
+const avecActualites = (await getActualites()).length > 0;
 const tel = mairie.telephone.replace(/\s/g, "");
 ---
 
@@ -26,7 +27,9 @@ const tel = mairie.telephone.replace(/\s/g, "");
         {
           site.liens_utiles.map(l => (
             <li>
-              <a class="underline underline-offset-4" href={l.lien}>{l.titre}</a>
+              <a class="underline underline-offset-4" href={l.lien}>
+                {l.titre}
+              </a>
             </li>
           ))
         }
@@ -38,7 +41,13 @@ const tel = mairie.telephone.replace(/\s/g, "");
       <p>© {new Date().getFullYear()} Commune de {site.nom}</p>
       <p class="flex gap-4">
         <a class="underline underline-offset-4" href="/mentions-legales/">Mentions légales</a>
-        <a class="underline underline-offset-4" href="/rss.xml">Flux RSS</a>
+        {
+          avecActualites && (
+            <a class="underline underline-offset-4" href="/rss.xml">
+              Flux RSS
+            </a>
+          )
+        }
       </p>
     </div>
   </div>

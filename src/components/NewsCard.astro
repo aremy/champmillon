@@ -12,7 +12,13 @@ const Titre = `h${level}` as "h2" | "h3";
 <article class="carte relative flex flex-col overflow-hidden">
   {
     data.photo && (
-      <Image src={data.photo} alt="" widths={[400, 700]} sizes="(min-width: 768px) 360px, 100vw" class="aspect-[16/10] w-full object-cover" />
+      <Image
+        src={data.photo}
+        alt=""
+        widths={[400, 700]}
+        sizes="(min-width: 768px) 360px, 100vw"
+        class="aspect-[16/10] w-full object-cover"
+      />
     )
   }
   <div class="flex flex-1 flex-col p-5">

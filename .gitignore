@@ -17,6 +17,10 @@ pnpm-debug.log*
 .env
 .env.production
 
+# personal Claude Code settings
+.claude/settings.local.json
+CLAUDE.local.md
+
 # macOS-specific files
 .DS_Store
 

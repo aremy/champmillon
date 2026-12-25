@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm ci)",
+      "Bash(npm run build)",
+      "Bash(npm run check)",
+      "Bash(npm run format)",
+      "Bash(npm run verif)",
+      "Bash(npx astro dev --background)",
+      "Bash(npx astro dev stop)",
+      "Bash(npx astro dev status)",
+      "Bash(npx astro dev logs)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && [ -x node_modules/.bin/prettier ] && f=$(jq -r '.tool_input.file_path // empty') && [ -n \"$f\" ] && node_modules/.bin/prettier --write --ignore-unknown --log-level error \"$f\" || true"
+          }
+        ]
+      }
+    ]
+  }
+}

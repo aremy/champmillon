@@ -22,6 +22,7 @@ const BORDURE = { urgent: "border-l-alerte", vigilance: "border-l-cognac", info:
     description="Crues de la Charente, vigilance météo, coupures d'eau ou d'électricité, fermetures de route : les annonces importantes de la mairie, avec leur période de validité."
   />
   <div class="conteneur mt-12">
+    {alertes.length === 0 && <p class="text-gris mx-auto max-w-3xl">Aucune alerte pour le moment.</p>}
     <ol class="mx-auto max-w-3xl space-y-6">
       {
         alertes.map(({ a, Content, active }) => (
@@ -29,7 +30,8 @@ const BORDURE = { urgent: "border-l-alerte", vigilance: "border-l-cognac", info:
             <p class="text-sm font-semibold">
               <span class={active ? "text-alerte" : "text-gris"}>{active ? "En cours" : "Terminée"}</span>
               <span class="text-gris">
-                {" "}· {NIVEAU[a.data.niveau]} · du {formatDate(a.data.debut)} au {formatDate(a.data.fin)}
+                {" "}
+                · {NIVEAU[a.data.niveau]} · du {formatDate(a.data.debut)} au {formatDate(a.data.fin)}
               </span>
             </p>
             <h2 class="mt-1 text-2xl font-semibold">{a.data.titre}</h2>

@@ -21,7 +21,9 @@ const LIBELLE = { urgent: "Alerte", vigilance: "Vigilance", info: "Information" 
       <div class="conteneur flex items-center gap-3 py-2.5">
         <Icon name="alerte" size={22} class="shrink-0" />
         <p class="min-w-0 flex-1 leading-snug">
-          <strong class="font-bold">{LIBELLE[a.data.niveau]} - {a.data.titre}.</strong>
+          <strong class="font-bold">
+            {LIBELLE[a.data.niveau]} - {a.data.titre}.
+          </strong>
           <span class="hidden sm:inline"> {a.data.resume}</span>
         </p>
         <a href={`/alertes/#${a.id}`} class="shrink-0 font-semibold whitespace-nowrap underline underline-offset-4">
