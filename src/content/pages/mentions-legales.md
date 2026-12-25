@@ -5,9 +5,9 @@ description: Éditeur du site, hébergement, données personnelles et crédits p
 
 ## Éditeur
 
-Commune de Champmillon - 847 route de la Charente, 16290 Champmillon.
+Ce site est une maquette : il montre ce que pourrait être le site de la commune. **Il n'est ni édité ni validé par la commune de Champmillon**, et ses informations ne l'engagent pas.
 
-Directeur de la publication : le maire de Champmillon.
+Les actualités et les alertes sont fictives. Les autres informations, dont les horaires et les coordonnées, n'ont pas été vérifiées.
 
 ## Hébergement
 
@@ -15,7 +15,7 @@ GitHub Pages - GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 941
 
 ## Données personnelles
 
-Ce site ne dépose pas de cookies et ne collecte aucune donnée personnelle. Pour toute question, contactez la mairie.
+Ce site ne dépose pas de cookies et ne collecte aucune donnée personnelle.
 
 ## Crédits
 

@@ -40,7 +40,7 @@ for (const page of pages) {
 }
 
 if (!MAQUETTE) {
-  const PROVISOIRE = /à (compléter|confirmer|vérifier|remplacer|ajouter)|ficti(f|ve)|démonstration|\bexemple (d'actualité|:)/i;
+  const PROVISOIRE = /à (compléter|confirmer|vérifier|remplacer|ajouter)|ficti(f|ve)|démonstration|maquette|\bexemple (d'actualité|:)/i;
   for (const f of readdirSync("src/content", { recursive: true }).filter(f => /\.(md|ya?ml)$/.test(f))) {
     readFileSync(join("src/content", f), "utf8")
       .split("\n")

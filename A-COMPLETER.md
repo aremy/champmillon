@@ -56,8 +56,9 @@ Fichier `src/content/reglages/accueil.yaml` (**Page d'accueil**).
 
 Page `src/content/pages/mentions-legales.md`.
 
-- [ ] Éditeur : confirmer que la commune édite bien le site (la maquette n'est pas éditée par elle).
-- [ ] Nom du directeur de la publication (aujourd'hui « le maire de Champmillon »).
+- [ ] Éditeur : remplacer le texte sur la maquette par la commune et son adresse, si elle édite bien le site.
+- [ ] Nom du directeur de la publication (retiré de la maquette).
+- [ ] Contact pour les données personnelles (retiré de la maquette).
 - [ ] Hébergeur : à mettre à jour si le site quitte GitHub Pages.
 
 ## Technique
