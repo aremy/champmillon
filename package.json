@@ -11,6 +11,7 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "verif": "prettier --check . && npm run build && node scripts/verifier.mjs",
     "format": "prettier --write .",
     "astro": "astro"
   },

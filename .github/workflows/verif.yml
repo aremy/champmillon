@@ -1,0 +1,26 @@
+name: Vérifier
+
+# On pull requests: before merging. On main: also covers what contributors save
+# through Pages CMS. A failure here never blocks publication (see deploy.yml).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verif:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run verif
+        env:
+          # Same sub-folder as on GitHub Pages.
+          BASE_PATH: /champmillon/

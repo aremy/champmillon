@@ -3,6 +3,8 @@
 Site statique de la commune de Champmillon (Charente), construit avec [Astro](https://astro.build) et Tailwind CSS, publié sur GitHub Pages.
 Tout le contenu (textes, menu, page d'accueil, actualités, alertes, journal) est dans des fichiers Markdown/YAML du dossier `src/content/`. On le modifie sans toucher au code.
 
+> **Ce site est une maquette** de ce que pourrait être le site de Champmillon, pas le site officiel. Il affiche un bandeau et demande aux moteurs de recherche de ne pas l'indexer. Le réglage est dans `src/config.ts` ; la marche à suivre pour un vrai lancement est dans [passage-en-prod](./.claude/skills/passage-en-prod/SKILL.md).
+
 ---
 
 ## Guide du contributeur
@@ -69,13 +71,14 @@ Niveaux d'alerte : `info` (vert), `vigilance` (orange), `urgent` (rouge).
 
 ### Run locally
 
-Node.js 22.12+.
+Node.js 22.23.4+.
 
 ```sh
 npm install
 npm run dev        # http://localhost:4321
 npm run build      # type-check + static build into dist/
 npm run preview
+npm run verif      # formatting + build + internal links, same as CI
 ```
 
 ### Structure
@@ -89,6 +92,7 @@ src/
     actualites/*.md         news (optional `evenement` → agenda)
     alertes/*.md            announcements with `debut`/`fin` dates
     journal/*.md            yearly issues (PDF in public/journal/, optional web body)
+  config.ts             MAQUETTE switch: demo or real site
   content.config.ts     schemas (French field names, tolerant of empty form values)
   assets/images/        photos, optimised at build time (WebP, responsive sizes)
   components/  layouts/  pages/   ← ~1,000 lines of templates
@@ -96,7 +100,9 @@ src/
   middleware.ts         prefixes "/..." links with the base path when deployed in a sub-folder
   styles/global.css     design tokens (palette, fonts) + Markdown typography
 .pages.yml             Pages CMS forms
-.github/workflows/deploy.yml
+.github/workflows/     deploy.yml (publish), verif.yml (checks)
+scripts/verifier.mjs   link check, and placeholder check once in production
+AGENTS.md, .claude/    rules and skills for Claude Code
 ```
 
 ### Deployment (GitHub Pages)

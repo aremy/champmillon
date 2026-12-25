@@ -22,6 +22,7 @@ const BORDURE = { urgent: "border-l-alerte", vigilance: "border-l-cognac", info:
     description="Crues de la Charente, vigilance météo, coupures d'eau ou d'électricité, fermetures de route : les annonces importantes de la mairie, avec leur période de validité."
   />
   <div class="conteneur mt-12">
+    {alertes.length === 0 && <p class="text-gris mx-auto max-w-3xl">Aucune alerte pour le moment.</p>}
     <ol class="mx-auto max-w-3xl space-y-6">
       {
         alertes.map(({ a, Content, active }) => (

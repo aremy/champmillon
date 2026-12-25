@@ -15,6 +15,7 @@ const site = await getSite();
     description="Chaque année, le journal revient sur les projets de la commune, la vie des associations et les moments partagés. À lire en ligne ou à télécharger."
   />
   <section class="conteneur mt-14">
+    {journaux.length === 0 && <p class="text-gris">Aucune édition en ligne pour le moment.</p>}
     <ul class="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
       {
         journaux.map(j => (

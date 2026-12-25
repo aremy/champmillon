@@ -1,5 +1,8 @@
 # À compléter avant l'ouverture officielle du site
 
+Le site est aujourd'hui une maquette : cette liste ne sert que si la commune décide de l'ouvrir pour de bon.
+Les rubriques sont facultatives : supprimer tout le contenu d'une rubrique est une réponse valable.
+
 Cochez chaque ligne (`[x]`) une fois l'information vérifiée ou remplacée.
 Pour retrouver les oublis : cherchez « à compléter », « à confirmer », « à vérifier » ou « Exemple » dans `src/content/`.
 
@@ -53,6 +56,7 @@ Fichier `src/content/reglages/accueil.yaml` (**Page d'accueil**).
 
 Page `src/content/pages/mentions-legales.md`.
 
+- [ ] Éditeur : confirmer que la commune édite bien le site (la maquette n'est pas éditée par elle).
 - [ ] Nom du directeur de la publication (aujourd'hui « le maire de Champmillon »).
 - [ ] Hébergeur : à mettre à jour si le site quitte GitHub Pages.
 

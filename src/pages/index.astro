@@ -50,23 +50,33 @@ const tel = site.mairie.telephone.replace(/\s/g, "");
     </ul>
   </section>
 
-  <!-- News + agenda -->
-  <section class="conteneur mt-16 grid gap-10 lg:grid-cols-[2fr_1fr]">
-    <div>
-      <h2 class="text-3xl font-semibold">Actualités</h2>
-      <div class="mt-6 grid gap-5 sm:grid-cols-3 lg:grid-cols-3">
-        {actualites.map(item => <NewsCard item={item} />)}
-      </div>
-      <a href="/actualites/" class="lien mt-6 inline-block">Toutes les actualités</a>
-    </div>
-    <div>
-      <h2 class="text-3xl font-semibold">Agenda</h2>
-      <div class="mt-6"><Agenda items={agenda} /></div>
-    </div>
-  </section>
+  <!-- News + agenda: left out when there is no news -->
+  {
+    actualites.length > 0 && (
+      <section class="conteneur mt-16 grid gap-10 lg:grid-cols-[2fr_1fr]">
+        <div>
+          <h2 class="text-3xl font-semibold">Actualités</h2>
+          <div class="mt-6 grid gap-5 sm:grid-cols-3 lg:grid-cols-3">
+            {actualites.map(item => (
+              <NewsCard item={item} />
+            ))}
+          </div>
+          <a href="/actualites/" class="lien mt-6 inline-block">
+            Toutes les actualités
+          </a>
+        </div>
+        <div>
+          <h2 class="text-3xl font-semibold">Agenda</h2>
+          <div class="mt-6">
+            <Agenda items={agenda} />
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <!-- Mairie + journal -->
-  <section class="conteneur mt-16 grid gap-6 md:grid-cols-2">
+  <section class:list={["conteneur mt-16 grid gap-6", journal && "md:grid-cols-2"]}>
     <div class="bg-riviere rounded-2xl p-8 text-white">
       <h2 class="text-3xl font-semibold text-white">La mairie</h2>
       <p class="mt-2">{site.mairie.adresse}</p>
